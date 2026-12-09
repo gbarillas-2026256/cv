@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Currículum interactivo de Gustavo Barillas: Desarrollador de Software Junior (Java, MySQL, Web) y Soporte Técnico TI — Fundación Kinal.">
+  <meta name="author" content="Gustavo Barillas">
+  <meta name="robots" content="noindex">
+  <title>Gustavo-Barillas-CV-Principal-ES</title>
+
+  <!-- Google Fonts (Inter) con respaldo limpio del sistema para impresión offline/ATS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/cv-data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body data-variant="principal" data-lang="es" data-tab="cv">
+
+  <!-- Barra de controles interactivos (visible solo en pantalla, oculta al imprimir PDF) -->
+  <div class="toolbar" role="region" aria-label="Controles del currículum">
+    <div class="toolbar-inner">
+
+      <!-- Navegación entre vista CV (1 hoja) y desglose de Certificaciones -->
+      <div class="toolbar-group" role="tablist" aria-label="Vistas del currículum">
+        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCv" role="tab" data-tab-btn="cv" aria-selected="true" aria-pressed="true" data-i18n="ui.tabCv">
+          CV (1 página)
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCerts" role="tab" data-tab-btn="certs" aria-selected="false" aria-pressed="false">
+          <span data-i18n="ui.tabCerts">Certificaciones</span>
+          <span class="tab-count">11</span>
+        </button>
+      </div>
+
+      <!-- Selector de idioma ES / EN -->
+      <div class="toolbar-group" role="group" aria-label="Idioma del currículum">
+        <span class="toolbar-label" data-i18n="ui.langLabel">Idioma:</span>
+        <button type="button" class="ctrl-btn" data-lang-btn="es" aria-pressed="true">ES</button>
+        <button type="button" class="ctrl-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+
+      <!-- Variantes de enfoque profesional -->
+      <div class="toolbar-group" role="group" aria-label="Versión del perfil">
+        <span class="toolbar-label" data-i18n="ui.variantLabel">Enfoque:</span>
+        <button type="button" class="ctrl-btn" data-variant-btn="principal" aria-pressed="true" data-i18n="ui.varPrincipal">Principal</button>
+        <button type="button" class="ctrl-btn" data-variant-btn="backend" aria-pressed="false" data-i18n="ui.varBackend">A: Backend (Java · MySQL)</button>
+        <button type="button" class="ctrl-btn" data-variant-btn="soporte" aria-pressed="false" data-i18n="ui.varSupport">B: Soporte TI</button>
+      </div>
+
+      <!-- Acciones rápidas: Foto, Descarga ATS PDF, Imprimir -->
+      <div class="toolbar-group">
+        <button type="button" class="ctrl-btn" id="togglePhotoBtn" aria-pressed="false" data-i18n="ui.hidePhoto">Ocultar foto</button>
+        <a class="ctrl-btn ctrl-btn--ruby" id="downloadPdfLink" href="pdf/Gustavo-Barillas-CV-ES.pdf" download="Gustavo-Barillas-CV-ES.pdf">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="ui.downloadPdf">Descargar PDF</span>
+        </a>
+        <button type="button" class="ctrl-btn ctrl-btn--navy" id="printViewBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span data-i18n="ui.printView">Imprimir vista</span>
+        </button>
+      </div>
+
+      <!-- Indicador en vivo de ajuste a 1 página Carta -->
+      <div class="toolbar-status">
+        <span id="pageStatus" class="status-pill status-pill--ok" role="status" aria-live="polite" data-i18n="ui.fitOk">✓ 1 página Carta</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PESTAÑA 1: Hoja principal del CV tamaño Carta (1 página ATS limpia)
+       ======================================================================== -->
+  <div class="sheet" id="cvSheet" role="tabpanel" aria-labelledby="tabBtnCv">
+
+    <!-- Encabezado principal: Identidad Kinal + Contacto en botones + Fotografía interactiva -->
+    <header class="cv-header" id="cvHeader">
+      <div class="header-main">
+        <div class="eyebrow-row">
+          <span class="kinal-badge">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+              <path d="M3 17l9 5 9-5"/>
+              <path d="M3 12l9 5 9-5"/>
+            </svg>
+            <span data-i18n="header.kinalBadge">Fundación Kinal · Perito en Informática</span>
+          </span>
+          <span class="availability-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="header.locationLine">Mixco, Guatemala · Presencial, híbrido o remoto</span>
+          </span>
+        </div>
+
+        <h1 class="cv-name">GUSTAVO BARILLAS</h1>
+        <p class="cv-headline" id="cvHeadline" data-i18n="header.headline">Desarrollador de Software Junior (Java · MySQL · Web) | Soporte TI</p>
+
+        <!-- Botones de contacto con logotipos vectoriales y enlaces reales -->
+        <nav class="contact-actions" aria-label="Canales de contacto y perfiles">
+          <a class="action-btn action-btn--whatsapp"
+             id="whatsappBtn"
+             href="https://wa.me/50254503290?text=%C2%A1Hola%20Gustavo!%20Vi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad."
+             target="_blank"
+             rel="noopener noreferrer">
+            <!-- Icono oficial WhatsApp SVG -->
+            <svg class="icon-svg icon-brand-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.328-5.141-4.531-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.063 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.484.219.563.344.078.125.078.734-.172 1.438z"/>
+            </svg>
+            <span data-i18n="header.waLabel">WhatsApp · +502 5450-3290</span>
+          </a>
+
+          <div class="email-dropdown" id="emailDropdown">
+            <button type="button"
+                    class="action-btn action-btn--email"
+                    id="emailTriggerBtn"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="emailMenu">
+              <svg class="icon-svg icon-brand-ruby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>efrainbarillas19@gmail.com</span>
+              <svg class="icon-svg email-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+
+            <!-- Enlace directo visible únicamente al exportar/imprimir PDF para conservar hipervínculo ATS -->
+            <a class="action-btn email-print-link"
+               id="emailPrintLink"
+               href="mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C">
+              <svg class="icon-svg icon-brand-ruby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>efrainbarillas19@gmail.com</span>
+            </a>
+
+            <!-- Menú desplegable de opciones de correo -->
+            <div class="email-menu" id="emailMenu" role="menu" aria-labelledby="emailTriggerBtn" hidden>
+              <a class="email-menu-item email-menu-item--gmail"
+                 id="gmailComposeLink"
+                 role="menuitem"
+                 href="https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <svg class="icon-svg icon-brand-ruby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span class="menu-item-text">
+                  <strong data-i18n="header.gmailSendTitle">Redactar en Gmail</strong>
+                  <small data-i18n="header.gmailSendSub">Con asunto y mensaje predeterminado</small>
+                </span>
+              </a>
+
+              <button type="button" class="email-menu-item" id="copyEmailMenuBtn" role="menuitem">
+                <svg class="icon-svg icon-brand-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span class="menu-item-text">
+                  <strong data-i18n="header.copyEmailTitle">Copiar dirección</strong>
+                  <small>efrainbarillas19@gmail.com</small>
+                </span>
+              </button>
+
+              <a class="email-menu-item"
+                 id="mailtoComposeLink"
+                 role="menuitem"
+                 href="mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C">
+                <svg class="icon-svg icon-brand-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <span class="menu-item-text">
+                  <strong data-i18n="header.mailtoTitle">Abrir app de correo</strong>
+                  <small data-i18n="header.mailtoSub">Cliente predeterminado (mailto)</small>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <a class="action-btn" href="https://github.com/gbarillas-2026256" target="_blank" rel="noopener noreferrer" title="github.com/gbarillas-2026256">
+            <!-- Icono oficial GitHub SVG -->
+            <svg class="icon-svg icon-brand-navy" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a class="action-btn" href="https://www.linkedin.com/in/gustavo-barillas-76b500438" target="_blank" rel="noopener noreferrer" title="linkedin.com/in/gustavo-barillas-76b500438">
+            <!-- Icono oficial LinkedIn SVG -->
+            <svg class="icon-svg icon-brand-cobalt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Fotografía interactiva con zoom al pasar el cursor y modal lightbox al clic -->
+      <div class="photo-wrap">
+        <button type="button"
+                class="photo-btn"
+                id="photoModalTrigger"
+                aria-label="Ampliar fotografía de Gustavo Barillas"
+                data-i18n-aria="ui.openPhotoAria">
+          <img id="cvPhoto" src="assets/perfil-gustavo.jpg" alt="Fotografía profesional de Gustavo Barillas">
+          <span class="photo-zoom-hint" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+            <span data-i18n="ui.zoomLabel">Ampliar</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido principal de 1 página Carta -->
+    <main class="cv-main">
+
+      <!-- 1. Resumen Profesional -->
+      <section class="cv-section" aria-labelledby="sec-summary">
+        <h2 id="sec-summary" data-i18n="sections.summary">Resumen profesional</h2>
+        <p class="summary-text" id="summaryText" data-i18n="summary.body">
+          Estudiante de Informática en Fundación Kinal (inicio ene 2026; ingresa a 5.º Perito en 2027). Completé 300 horas de práctica en RRHH del Congreso de la República desarrollando una aplicación Java/MySQL con cifrado TLS, pruebas unitarias e instalador nativo. Sumo 4 años de soporte técnico en PC e impresoras, base web (HTML, CSS, JS, Node.js) y formación certificada en RAG y AWS.
+        </p>
+      </section>
+
+      <!-- 2. Stack Técnico (Separación honesta y clara para reclutadores) -->
+      <section class="cv-section" aria-labelledby="sec-stack">
+        <h2 id="sec-stack" data-i18n="sections.stack">Stack técnico</h2>
+        <ul class="stack-list">
+          <li id="stackReal">
+            <strong data-i18n="stack.realLabel">Probado en proyectos reales:</strong>
+            <span data-i18n="stack.realValue">Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, procedimientos almacenados, vistas, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub.</span>
+          </li>
+          <li id="stackLearning">
+            <strong data-i18n="stack.learningLabel">En formación y próxima implementación:</strong>
+            <span data-i18n="stack.learningValue">React, PHP, Spring Boot (próxima aplicación web), AWS (EC2, S3, Lambda, API Gateway, DynamoDB), RAG (embeddings, bases vectoriales), patrones agénticos y servidores MCP; desarrollo asistido con IA.</span>
+          </li>
+          <li id="stackSupport">
+            <strong data-i18n="stack.supportLabel">Soporte TI y hardware:</strong>
+            <span data-i18n="stack.supportValue">Diagnóstico hardware/software, ensamblaje y mantenimiento de PC, reparación de impresoras (Canon y HP DeskJet), recuperación de datos y SO, redes de impresoras, soldadura básica.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Experiencia Práctica -->
+      <section class="cv-section" aria-labelledby="sec-exp">
+        <h2 id="sec-exp" data-i18n="sections.experience">Experiencia</h2>
+        <div class="exp-list" id="expList">
+          <article class="entry" id="expDev">
+            <div class="entry-head">
+              <h3>
+                <strong data-i18n="exp.devRole">Practicante de Desarrollo y Bases de Datos (300 h)</strong>
+                <span class="org" data-i18n="exp.devOrg">— Congreso de la República de Guatemala, RRHH</span>
+              </h3>
+              <time class="entry-date" data-i18n="exp.devDate">19 oct – 10 dic 2026</time>
+            </div>
+            <ul class="bullet-list">
+              <li data-i18n="exp.devB1">Diseñé y desarrollé "Inventario RRHH", aplicación de escritorio en Java 21 y JavaFX sobre MySQL 8.4 (25 tablas, 62 procedimientos almacenados, 38 triggers de inmutabilidad).</li>
+              <li data-i18n="exp.devB2">Implementé seguridad y auditoría: conexión TLS (VERIFY_CA), hash BCrypt, roles de mínimo privilegio, integridad SHA-256 en comprobantes y modo TESTER con datos enmascarados.</li>
+              <li data-i18n="exp.devB3">Automaticé reportes en Excel (Apache POI) e impresión de carnets; cubrí con 83 pruebas unitarias y 3 de integración (JUnit 5) y empaqueté instalador MSI para Windows (jpackage + WiX).</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="expSupport">
+            <div class="entry-head">
+              <h3><strong data-i18n="exp.supRole">Técnico de Soporte Independiente (PC e impresoras)</strong></h3>
+              <time class="entry-date" data-i18n="exp.supDate">2022 – Presente (4 años)</time>
+            </div>
+            <ul class="bullet-list">
+              <li data-i18n="exp.supB1">Mantenimiento preventivo y correctivo, limpieza profunda, ensamblaje de PC, diagnóstico de fallas, instalación de sistemas y drivers, y recuperación de datos (con apoyo en soldadura básica).</li>
+              <li data-i18n="exp.supB2">Reparación de impresoras (Canon y HP DeskJet): limpieza profunda, reemplazo y ajuste de piezas, solución de atascos, reseteo, configuración de red y controladores.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Proyectos Destacados con Logotipos Propios + Botón GitHub -->
+      <section class="cv-section" id="projectsSection" data-for="principal backend" aria-labelledby="sec-projects">
+        <h2 id="sec-projects" data-i18n="sections.projects">Proyectos destacados</h2>
+        <div class="projects-grid">
+
+          <!-- Proyecto 1: Cine Kinal -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-identity">
+                <div class="project-emblem project-emblem--square" aria-hidden="true">
+                  <img src="assets/logo-cine-kinal.png" alt="">
+                </div>
+                <div class="project-title-block">
+                  <h3><strong data-i18n="proj.cineTitle">Cine Kinal: Sistema de Administración Cinematográfica</strong></h3>
+                  <p class="project-tech">Java 21 · JavaFX 21 · JDBC · MySQL 8.0/8.4 · ZXing QR · JUnit 5 · Mockito</p>
+                </div>
+              </div>
+              <a class="repo-btn"
+                 href="https://github.com/gbarillas-2026256/Aplicacion-Cine-Kinal-GusBari2026256"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                <span data-i18n="proj.repoBtn">Código en GitHub</span>
+              </a>
+            </div>
+            <ul class="bullet-list">
+              <li data-i18n="proj.cineB1">Arquitectura por capas (17 controladores FXML, 11 repositorios JDBC, 6 servicios, 12 tablas y 31 procedimientos almacenados).</li>
+              <li data-i18n="proj.cineB2">Venta de boletos, generación y validación de códigos QR, corte de caja y jerarquía de solicitudes; 73 pruebas unitarias (0 fallos) y regresión SQL.</li>
+            </ul>
+          </article>
+
+          <!-- Proyecto 2: Inventario RRHH -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-identity">
+                <div class="project-emblem project-emblem--wide" aria-hidden="true">
+                  <img src="assets/logo-inventario-rrhh.png" alt="">
+                </div>
+                <div class="project-title-block">
+                  <h3><strong data-i18n="proj.invTitle">Inventario RRHH — Gestión Institucional</strong></h3>
+                  <p class="project-tech">Java 21 · JavaFX 21 · HikariCP · BCrypt · Apache POI · MySQL 8.4 · JUnit 5</p>
+                </div>
+              </div>
+              <a class="repo-btn"
+                 href="https://github.com/gbarillas-2026256/Inventario-RRHH-Portfolio"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                <span data-i18n="proj.repoBtn">Código en GitHub</span>
+              </a>
+            </div>
+            <ul class="bullet-list">
+              <li data-i18n="proj.invB1">Control integral de inventario, compras, devoluciones, bitácora, visitas y carnets, y calendario de ausencias (arquitectura y seguridad en Experiencia).</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. Educación y Resumen Cómodo de Certificaciones (Desglose completo en pestaña aparte) -->
+      <section class="cv-section" aria-labelledby="sec-edu">
+        <div class="section-head-row">
+          <h2 id="sec-edu" data-i18n="sections.education">Educación y certificaciones</h2>
+          <button type="button" class="edu-expand-btn" id="openCertsTabBtn">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="6" rx="1"/>
+              <rect x="3" y="14" width="18" height="6" rx="1"/>
+            </svg>
+            <span data-i18n="edu.expandBtn">Desglosar por escuela (11)</span>
+          </button>
+        </div>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>
+              <strong data-i18n="edu.degree">Perito en Informática</strong>
+              <span class="org" data-i18n="edu.school">— Centro Educativo Técnico Laboral Fundación Kinal</span>
+            </h3>
+            <time class="entry-date" data-i18n="edu.date">Ene 2026 – en curso (5.º Perito 2027)</time>
+          </div>
+          <ul class="bullet-list cert-list">
+            <li>
+              <strong data-i18n="edu.coreLabel">Cloud &amp; AI Engineering (Commit Academy, con examen):</strong>
+              <span data-i18n="edu.coreText">Taller de RAG</span>
+              <a class="verify-btn" href="https://www.commitacademy.io/app/verify-certificate/cert__RGb15C3xR" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <span>cert__RGb15C3xR</span>
+              </a>
+              <span data-i18n="edu.andAws">y Fundamentos de AWS: Cloud y Serverless</span>
+              <a class="verify-btn" href="https://www.commitacademy.io/app/verify-certificate/cert__C6sGRdOEM" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <span>cert__C6sGRdOEM</span>
+              </a>
+            </li>
+            <li>
+              <strong data-i18n="edu.otherLabel">Formación complementaria en IA y Web (2026):</strong>
+              <span data-i18n="edu.otherText">Introducción a la IA (Platzi, 12 h) · IA para Ingenieros (Konstruedu, 4 h) · Desarrollo con IA (MoureDev / BIG school, 4 h) · SEO con IA (BIGSEO / BIG school, 6 h)</span>
+              <a class="verify-btn" href="https://platzi.com/@efrainbarillas19/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <span>Platzi</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 6. Idiomas -->
+      <section class="cv-section" aria-labelledby="sec-lang">
+        <h2 id="sec-lang" data-i18n="sections.languages">Idiomas</h2>
+        <p class="lang-line">
+          <strong data-i18n="lang.esLabel">Español:</strong> <span data-i18n="lang.esVal">Nativo</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <strong data-i18n="lang.enLabel">Inglés:</strong> <span data-i18n="lang.enVal">Funcional técnico y conversacional (lectura fluida de documentación y comprensión auditiva; certificación MCER pendiente)</span>
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       PESTAÑA 2: Vista Interactiva de Certificaciones y Escuelas (11 diplomas)
+       ======================================================================== -->
+  <section class="certs-panel" id="certsPanel" role="tabpanel" aria-labelledby="tabBtnCerts" hidden>
+    <div class="certs-hero">
+      <div class="certs-hero-top">
+        <div>
+          <span class="kinal-badge" data-i18n="certs.eyebrow">11 credenciales documentadas · 2022–2026</span>
+          <h2 class="certs-title" data-i18n="certs.title">Certificaciones y Formación por Escuela</h2>
+          <p class="certs-subtitle" data-i18n="certs.subtitle">
+            Desglose completo de mis 11 diplomas divididos en núcleo técnico (Software, Cloud &amp; IA) y formación complementaria interdisciplinaria, cada uno con botón directo para ver el diploma en PDF o verificarlo en línea.
+          </p>
+        </div>
+        <button type="button" class="ctrl-btn ctrl-btn--navy" id="backToCvBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span data-i18n="certs.backToCv">Volver al CV (1 página)</span>
+        </button>
+      </div>
+
+      <!-- Filtros interactivos por bloque y área -->
+      <div class="cert-filters" role="group" aria-label="Filtrar certificaciones por área">
+        <button type="button" class="filter-chip" data-cert-filter="all" aria-pressed="true" data-i18n="certs.filterAll">Todas (11)</button>
+        <button type="button" class="filter-chip" data-cert-filter="core" aria-pressed="false" data-i18n="certs.filterCore">Núcleo Técnico (6)</button>
+        <button type="button" class="filter-chip" data-cert-filter="ai" aria-pressed="false" data-i18n="certs.filterAi">IA &amp; RAG (3)</button>
+        <button type="button" class="filter-chip" data-cert-filter="cloud" aria-pressed="false" data-i18n="certs.filterCloud">Cloud AWS (1)</button>
+        <button type="button" class="filter-chip" data-cert-filter="dev" aria-pressed="false" data-i18n="certs.filterDev">Desarrollo &amp; Web (2)</button>
+        <button type="button" class="filter-chip" data-cert-filter="comp" aria-pressed="false" data-i18n="certs.filterComp">Complementaria (5)</button>
+      </div>
+    </div>
+
+    <div class="certs-blocks" id="schoolsStack">
+
+      <!-- ================================================================
+           BLOQUE A: Núcleo Técnico — Software, Cloud & IA (6)
+           ================================================================ -->
+      <div class="certs-block" data-certs-block>
+        <div class="certs-block-head">
+          <span class="block-pill block-pill--core" data-i18n="certs.blockABadge">Bloque A</span>
+          <h3 class="certs-block-title" data-i18n="certs.blockATitle">Núcleo Técnico: Software, Cloud &amp; IA (6)</h3>
+        </div>
+
+        <div class="schools-stack">
+          <!-- Escuela 1: Commit Academy -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot"></span>
+                <h4>Commit Academy</h4>
+              </div>
+              <span class="school-tag" data-i18n="certs.commitTag">Con examen aprobado · Verificación oficial</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card" data-cert-tags="core ai">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c1Title">Taller de RAG (AI Engineering)</h5>
+                    <p class="cert-meta" data-i18n="certs.c1Meta">16 nov 2026 · Examen aprobado · ID: cert__RGb15C3xR</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="verify-btn" href="https://www.commitacademy.io/app/verify-certificate/cert__RGb15C3xR" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                      <span data-i18n="certs.verifyLabel">Verificar</span>
+                    </a>
+                    <a class="diploma-btn" href="certificados/commit-academy-rag.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiploma">Ver diploma</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c1Desc">Evaluación técnica en LLMs, embeddings con bases de datos vectoriales (Postgres + pgvector) y patrones de sistemas RAG.</p>
+              </div>
+
+              <div class="cert-card" data-cert-tags="core cloud">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c2Title">Fundamentos de AWS: Cloud, Serverless y Operación</h5>
+                    <p class="cert-meta" data-i18n="certs.c2Meta">19 sep 2026 · Test "Examen Jornadas Cloud" · ID: cert__C6sGRdOEM</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="verify-btn" href="https://www.commitacademy.io/app/verify-certificate/cert__C6sGRdOEM" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                      <span data-i18n="certs.verifyLabel">Verificar</span>
+                    </a>
+                    <a class="diploma-btn" href="certificados/commit-academy-aws.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiploma">Ver diploma</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c2Desc">Arquitectura cloud, cómputo serverless, almacenamiento, redes y operación (EC2, S3, Lambda, API Gateway, DynamoDB, CloudFront y ECS).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 2: Platzi (IA) -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot"></span>
+                <h4>Platzi</h4>
+              </div>
+              <span class="school-tag" data-i18n="certs.platziTag">Curso aprobado · Perfil público</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card" data-cert-tags="core ai">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c3Title">Introducción a la Inteligencia Artificial</h5>
+                    <p class="cert-meta" data-i18n="certs.c3Meta">10 nov 2026 · 12 horas · Cód.: d56692ac-80d2-4a7c-a3ff-c6eae2fbb68e</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="verify-btn" href="https://platzi.com/@efrainbarillas19/" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                      <span data-i18n="certs.profileLabel">Ver perfil</span>
+                    </a>
+                    <a class="diploma-btn" href="certificados/platzi-introduccion-ia.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiploma">Ver diploma</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c3Desc">12 horas de teoría y práctica sobre fundamentos de IA moderna, flujo con modelos de lenguaje y casos de aplicación.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 3: Konstruedu & Dionisio Romero University -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot"></span>
+                <h4>Konstruedu · Dionisio Romero University</h4>
+              </div>
+              <span class="school-tag" data-i18n="certs.konstruTag">Curso intensivo aprobado · ID verificable</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card" data-cert-tags="core ai">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c4Title">Curso Intensivo: Inteligencia Artificial para Ingenieros</h5>
+                    <p class="cert-meta" data-i18n="certs.c4Meta">07 nov 2026 · 4 horas académicas · ID: da146118-dad8-11f1-b906-02ffd23b0137</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="verify-btn" href="https://konstruedu.com/certificate/view/da146118-dad8-11f1-b906-02ffd23b0137" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                      <span data-i18n="certs.verifyLabel">Verificar</span>
+                    </a>
+                    <a class="diploma-btn" href="certificados/konstruedu-ia-ingenieros.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiploma">Ver diploma</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c4Desc">Aplicación práctica de herramientas e ingeniería asistida por IA en flujos de trabajo técnicos.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 4: BIG school (MoureDev & BIGSEO) -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot"></span>
+                <h4>BIG school (MoureDev &amp; BIGSEO)</h4>
+              </div>
+              <span class="school-tag" data-i18n="certs.bigTag">Jornadas prácticas · Desarrollo &amp; Web</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card" data-cert-tags="core dev">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c5Title">Iniciación al Desarrollo con IA — MoureDev &amp; BIG school</h5>
+                    <p class="cert-meta" data-i18n="certs.c5Meta">30 oct 2026 · 4 horas · Certificado de asistencia</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/big-school-mouredev-desarrollo-ia.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c5Desc">Flujo "El Nuevo Programador": asistencia de IA aplicada al ciclo de desarrollo, revisión y productividad en código.</p>
+              </div>
+
+              <div class="cert-card" data-cert-tags="core dev">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c6Title">Curso de SEO con IA — BIGSEO &amp; BIG school</h5>
+                    <p class="cert-meta" data-i18n="certs.c6Meta">17 nov 2026 · 6 horas · Certificado de asistencia</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/big-school-seo-ia.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c6Desc">Posicionamiento web, estructura semántica y visibilidad orgánica asistida por herramientas de inteligencia artificial.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           BLOQUE B: Formación Complementaria e Interdisciplinaria (5)
+           ================================================================ -->
+      <div class="certs-block" data-certs-block>
+        <div class="certs-block-head">
+          <span class="block-pill block-pill--comp" data-i18n="certs.blockBBadge">Bloque B</span>
+          <h3 class="certs-block-title" data-i18n="certs.blockBTitle">Formación Complementaria e Interdisciplinaria (5)</h3>
+        </div>
+
+        <div class="schools-stack">
+          <!-- Escuela 5: Universidad Galileo · IRE -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot school-dot--comp"></span>
+                <h4>Universidad Galileo · Instituto de Recursos Energéticos (IRE)</h4>
+              </div>
+              <span class="school-tag school-tag--comp" data-i18n="certs.galileoTag">MasterClass · Constancia de asistencia</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card cert-card--comp" data-cert-tags="comp">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c7Title">MasterClass: "Aplicaciones de IA para el desarrollo, operación y gestión de proyectos energéticos"</h5>
+                    <p class="cert-meta" data-i18n="certs.c7Meta">21 nov 2026 · 3 horas · Charla informativa e introductoria (IRE)</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/galileo-ire-masterclass-ia-energia.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c7Desc">Sesión abierta de divulgación introductoria en Universidad Galileo (20 años IRE). Según indica el pie del documento, acredita únicamente la asistencia sin certificar competencias profesionales en la materia.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 6: BIG school · D|C (Derecho) -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot school-dot--comp"></span>
+                <h4>BIG school · D|C</h4>
+              </div>
+              <span class="school-tag school-tag--comp" data-i18n="certs.bigLawTag">Jornadas sectoriales · Certificado de asistencia</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card cert-card--comp" data-cert-tags="comp">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c8Title">Inteligencia Artificial para Profesionales del Derecho</h5>
+                    <p class="cert-meta" data-i18n="certs.c8Meta">15 nov 2026 · 4 horas · Certificado de asistencia</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/big-school-ia-derecho.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c8Desc">Uso práctico de inteligencia artificial en análisis normativo, documentación legal y flujos profesionales complementarios.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 7: Netzun (RRHH) -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot school-dot--comp"></span>
+                <h4>Netzun</h4>
+              </div>
+              <span class="school-tag school-tag--comp" data-i18n="certs.netzunTag">Charla online · Código impreso</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card cert-card--comp" data-cert-tags="comp">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c9Title">Inteligencia Artificial aplicada a Recursos Humanos</h5>
+                    <p class="cert-meta" data-i18n="certs.c9Meta">18 nov 2026 · Charla online · Cód.: 13D96A7F</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/netzun-ia-rrhh.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c9Desc">Participación en sesión aplicada a la gestión de talento humano y optimización administrativa con herramientas de IA.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 8: CenteIA Education -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot school-dot--comp"></span>
+                <h4>CenteIA Education</h4>
+              </div>
+              <span class="school-tag school-tag--comp" data-i18n="certs.centeiaTag">Evento intensivo · Certificado de asistencia</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card cert-card--comp" data-cert-tags="comp">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c10Title">Evento "Tu Segundo Yo 24/7"</h5>
+                    <p class="cert-meta" data-i18n="certs.c10Meta">26 – 28 oct 2026 · 3 clases en directo sobre IA</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="diploma-btn diploma-btn--primary" href="certificados/centeia-tu-segundo-yo.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiplomaPdf">Ver diploma (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c10Desc">Entrenamiento práctico de 3 sesiones en vivo enfocado en asistentes personales y automatización de tareas con IA.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Escuela 9: Platzi (Metodología de inglés) -->
+          <article class="school-group" data-school-group>
+            <div class="school-header">
+              <div class="school-name-wrap">
+                <span class="school-dot school-dot--comp"></span>
+                <h4>Platzi</h4>
+              </div>
+              <span class="school-tag school-tag--comp" data-i18n="certs.platziMethodTag">Metodología de estudio · No equivale a MCER</span>
+            </div>
+            <div class="school-cards">
+              <div class="cert-card cert-card--comp" data-cert-tags="comp">
+                <div class="cert-card-top">
+                  <div>
+                    <h5 data-i18n="certs.c11Title">Course of Strategies to Learn English Online</h5>
+                    <p class="cert-meta" data-i18n="certs.c11Meta">25 oct 2022 · 7 horas · Cód.: 784aac3b-be03-4045-83c6-a7e2dcaf8be7</p>
+                  </div>
+                  <div class="cert-actions">
+                    <a class="verify-btn" href="https://platzi.com/@efrainbarillas19/" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                      <span data-i18n="certs.profileLabel">Ver perfil</span>
+                    </a>
+                    <a class="diploma-btn" href="certificados/platzi-estrategias-ingles.pdf" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span data-i18n="certs.viewDiploma">Ver diploma</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="cert-desc" data-i18n="certs.c11Desc">Metodología y hábitos para el aprendizaje autónomo de inglés en línea; presentado con transparencia como formación de método y no como certificación oficial de nivel MCER.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="certs-roadmap-note">
+      <strong data-i18n="certs.roadmapTitle">Nota para el Portafolio Web:</strong>
+      <span data-i18n="certs.roadmapBody">Los 11 diplomas ya están enlazados en PDF aquí; en el próximo portafolio web contarán además con galería visual interactiva con miniaturas, apuntes técnicos de estudio (RAG, AWS, MCPs) y trazabilidad por proyecto.</span>
+    </aside>
+  </section>
+
+  <!-- Modal Lightbox para ver fotografía ampliada (nativo con <dialog>, accesible con teclado) -->
+  <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <span id="photoDialogTitle" class="dialog-title" data-i18n="modal.title">Gustavo Barillas — Fotografía de Perfil</span>
+        <button type="button" class="dialog-close" id="closePhotoDialog" aria-label="Cerrar vista ampliada" data-i18n-aria="modal.closeAria">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-media">
+        <img src="assets/perfil-gustavo.jpg" alt="Fotografía ampliada de Gustavo Barillas">
+      </div>
+      <p class="dialog-caption" data-i18n="modal.caption">Perito en Informática · Fundación Kinal · Mixco, Guatemala</p>
+    </div>
+  </dialog>
+
+  <!-- Asistente interactivo Bakugan Drago (visible en pantalla, oculto en PDF) -->
+  <aside class="drago-assistant" id="dragoAssistant" data-open="false" aria-label="Asistente interactivo de Drago" data-i18n-aria="drago.regionAria">
+    <div class="drago-bubble" id="dragoBubble" role="dialog" aria-labelledby="dragoBubbleTitle" hidden>
+      <div class="drago-bubble-head">
+        <span class="drago-tag" id="dragoBubbleTitle">
+          <span class="drago-tag-dot" aria-hidden="true"></span>
+          <span data-i18n="drago.badge">Drago · Pyrus</span>
+        </span>
+        <button type="button" class="drago-close" id="dragoCloseBtn" aria-label="Cerrar asistente de Drago" data-i18n-aria="drago.closeAria">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="drago-speech" data-i18n="drago.speech">
+        Para ver más de Gustavo, puedes ver su portafolio
+      </p>
+      <a class="drago-cta" id="dragoPortfolioLink" href="https://github.com/gbarillas-2026256" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="drago.ctaSoon">Ver proyectos en GitHub (Portafolio próximamente)</span>
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+    <button type="button"
+            class="drago-trigger"
+            id="dragoToggleBtn"
+            aria-expanded="false"
+            aria-controls="dragoBubble"
+            aria-label="Abrir esfera de Drago"
+            data-i18n-aria="drago.openAria">
+      <img class="drago-sprite drago-sprite--closed" id="dragoClosedImg" src="assets/drago-cerrado.png" alt="Drago en forma de esfera">
+      <img class="drago-sprite drago-sprite--open" id="dragoOpenImg" src="assets/drago-abierto.png" alt="Drago desplegado" hidden>
+      <span class="drago-hint" data-i18n="drago.hint">Portafolio</span>
+    </button>
+  </aside>
+
+  <!-- Toast discreto al copiar el correo electrónico -->
+  <div id="copyToast" class="toast" role="status" aria-live="polite" hidden data-i18n="ui.emailCopied">Correo copiado al portapapeles</div>
+
+</body>
+</html>
