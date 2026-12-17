@@ -44,7 +44,15 @@
     downloadPdfLink: document.getElementById("downloadPdfLink"),
     togglePhotoBtn: document.getElementById("togglePhotoBtn"),
     printViewBtn: document.getElementById("printViewBtn"),
+    toolbarStatus: document.getElementById("toolbarStatus"),
     pageStatus: document.getElementById("pageStatus"),
+    stackList: document.getElementById("stackList"),
+    stackReal: document.getElementById("stackReal"),
+    stackLearning: document.getElementById("stackLearning"),
+    stackSupport: document.getElementById("stackSupport"),
+    expList: document.getElementById("expList"),
+    expDev: document.getElementById("expDev"),
+    expSupport: document.getElementById("expSupport"),
     photoTrigger: document.getElementById("photoModalTrigger"),
     photoDialog: document.getElementById("photoDialog"),
     closePhotoDialog: document.getElementById("closePhotoDialog"),
@@ -72,7 +80,8 @@
     certBlocks: Array.from(document.querySelectorAll("[data-certs-block]")),
     scopedBlocks: Array.from(document.querySelectorAll("[data-for]")),
     i18nNodes: Array.from(document.querySelectorAll("[data-i18n]")),
-    i18nAriaNodes: Array.from(document.querySelectorAll("[data-i18n-aria]"))
+    i18nAriaNodes: Array.from(document.querySelectorAll("[data-i18n-aria]")),
+    i18nAltNodes: Array.from(document.querySelectorAll("[data-i18n-alt]"))
   };
 
   let toastTimer = null;
@@ -93,6 +102,27 @@
   }
 
   /**
+   * Mantiene el orden real del DOM alineado con la variante activa para lectores de pantalla y ATS.
+   */
+  function syncVariantDomOrder() {
+    const isSupport = state.variant === "soporte";
+
+    if (els.stackList && els.stackReal && els.stackLearning && els.stackSupport) {
+      const stackOrder = isSupport
+        ? [els.stackSupport, els.stackReal, els.stackLearning]
+        : [els.stackReal, els.stackLearning, els.stackSupport];
+      stackOrder.forEach((node) => els.stackList.appendChild(node));
+    }
+
+    if (els.expList && els.expDev && els.expSupport) {
+      const expOrder = isSupport
+        ? [els.expSupport, els.expDev]
+        : [els.expDev, els.expSupport];
+      expOrder.forEach((node) => els.expList.appendChild(node));
+    }
+  }
+
+  /**
    * Verifica que el contenido del CV quepa en 1 página Carta para exportación limpia.
    * Solo aplica cuando la hoja CV está visible y renderizada a ancho Carta (>= 760 px).
    */
@@ -100,19 +130,16 @@
     if (!els.cvHeader || !els.cvMain || !els.pageStatus || !els.cvSheet) return;
 
     const dict = DATA[state.lang].strings;
+    if (els.toolbarStatus) {
+      els.toolbarStatus.hidden = state.tab !== "cv";
+    }
     if (state.tab !== "cv") {
-      els.pageStatus.textContent = dict["ui.fitOk"];
-      els.pageStatus.classList.add("status-pill--ok");
-      els.pageStatus.classList.remove("status-pill--warn");
       els.pageStatus.dataset.measuredPx = "certs-tab";
       return;
     }
 
     const sheetWidth = els.cvSheet.getBoundingClientRect().width;
     if (sheetWidth < 760) {
-      els.pageStatus.textContent = dict["ui.fitOk"];
-      els.pageStatus.classList.add("status-pill--ok");
-      els.pageStatus.classList.remove("status-pill--warn");
       els.pageStatus.dataset.measuredPx = "mobile";
       return;
     }
@@ -179,7 +206,7 @@
     els.tabButtons.forEach((btn) => {
       const active = btn.dataset.tabBtn === state.tab;
       btn.setAttribute("aria-selected", String(active));
-      btn.setAttribute("aria-pressed", String(active));
+      btn.setAttribute("tabindex", active ? "0" : "-1");
     });
 
     els.i18nNodes.forEach((node) => {
@@ -193,6 +220,13 @@
       const key = node.dataset.i18nAria;
       if (Object.prototype.hasOwnProperty.call(strings, key)) {
         node.setAttribute("aria-label", strings[key]);
+      }
+    });
+
+    els.i18nAltNodes.forEach((node) => {
+      const key = node.dataset.i18nAlt;
+      if (Object.prototype.hasOwnProperty.call(strings, key)) {
+        node.setAttribute("alt", strings[key]);
       }
     });
 
@@ -215,8 +249,10 @@
       els.emailPrintLink.href = langPack.mailtoHref;
     }
     if (els.downloadPdfLink) {
-      els.downloadPdfLink.href = langPack.pdfFile;
-      els.downloadPdfLink.setAttribute("download", langPack.pdfDownloadName);
+      const pdfHref = (langPack.pdfFiles && langPack.pdfFiles[state.variant]) || langPack.pdfFile;
+      const pdfName = (langPack.pdfDownloadNames && langPack.pdfDownloadNames[state.variant]) || langPack.pdfDownloadName;
+      els.downloadPdfLink.href = pdfHref;
+      els.downloadPdfLink.setAttribute("download", pdfName);
     }
     if (els.dragoPortfolioLink) {
       els.dragoPortfolioLink.href = PORTFOLIO_CFG.url;
@@ -229,6 +265,8 @@
       els.togglePhotoBtn.textContent = state.photoHidden ? strings["ui.showPhoto"] : strings["ui.hidePhoto"];
       els.togglePhotoBtn.setAttribute("aria-pressed", String(state.photoHidden));
     }
+
+    syncVariantDomOrder();
 
     els.scopedBlocks.forEach((block) => {
       const allowed = (block.dataset.for || "").split(" ");
@@ -260,12 +298,16 @@
   }
 
   function setVariant(nextVariant) {
+    const switchedFromCerts = state.tab !== "cv";
     state.variant = VALID_VARIANTS.includes(nextVariant) ? nextVariant : "principal";
-    if (state.tab !== "cv") {
+    if (switchedFromCerts) {
       state.tab = "cv";
     }
     render();
     syncUrlParams();
+    if (switchedFromCerts) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   }
 
   function setCertFilter(nextFilter) {
@@ -379,8 +421,22 @@
   }
 
   function bindEvents() {
-    els.tabButtons.forEach((btn) => {
+    els.tabButtons.forEach((btn, idx) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tabBtn));
+      btn.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let nextIdx = idx;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % els.tabButtons.length;
+        else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + els.tabButtons.length) % els.tabButtons.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = els.tabButtons.length - 1;
+        const targetBtn = els.tabButtons[nextIdx];
+        if (targetBtn) {
+          setTab(targetBtn.dataset.tabBtn);
+          targetBtn.focus();
+        }
+      });
     });
 
     if (els.openCertsTabBtn) {
@@ -405,11 +461,16 @@
 
     if (els.togglePhotoBtn && els.cvHeader) {
       els.togglePhotoBtn.addEventListener("click", () => {
-        if (state.tab !== "cv") {
+        const switchedFromCerts = state.tab !== "cv";
+        if (switchedFromCerts) {
           state.tab = "cv";
         }
         state.photoHidden = els.cvHeader.classList.toggle("no-photo");
         render();
+        if (switchedFromCerts) {
+          syncUrlParams();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
       });
     }
 

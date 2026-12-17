@@ -15,8 +15,18 @@ window.PORTFOLIO_CONFIG = {
 window.CV_DATA = {
   es: {
     htmlLang: "es",
-    pdfFile: "pdf/Gustavo-Barillas-CV-ES.pdf",
-    pdfDownloadName: "Gustavo-Barillas-CV-ES.pdf",
+    pdfFile: "pdf/Gustavo-Barillas-CV-Principal-ES.pdf",
+    pdfDownloadName: "Gustavo-Barillas-CV-Principal-ES.pdf",
+    pdfFiles: {
+      principal: "pdf/Gustavo-Barillas-CV-Principal-ES.pdf",
+      backend: "pdf/Gustavo-Barillas-CV-Backend-ES.pdf",
+      soporte: "pdf/Gustavo-Barillas-CV-Soporte-TI-ES.pdf"
+    },
+    pdfDownloadNames: {
+      principal: "Gustavo-Barillas-CV-Principal-ES.pdf",
+      backend: "Gustavo-Barillas-CV-Backend-ES.pdf",
+      soporte: "Gustavo-Barillas-CV-Soporte-TI-ES.pdf"
+    },
     whatsappHref: "https://wa.me/50254503290?text=%C2%A1Hola%20Gustavo!%20Vi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.",
     gmailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C",
     mailtoHref: "mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C",
@@ -37,6 +47,12 @@ window.CV_DATA = {
       soporte: "Cuatro años de soporte técnico preventivo y correctivo en computadoras e impresoras (Canon y HP DeskJet): diagnóstico, ensamblaje, formateo, drivers, recuperación de datos y configuración de red, con apoyo en soldadura básica. Complemento el área con desarrollo en Java y MySQL (300 horas de práctica en RRHH del Congreso de la República)."
     },
     strings: {
+      "ui.toolbarAria": "Controles del currículum",
+      "ui.tabsAria": "Vistas del currículum",
+      "ui.langAria": "Idioma del currículum",
+      "ui.variantAria": "Versión del perfil",
+      "ui.contactAria": "Canales de contacto y perfiles",
+      "ui.photoAlt": "Fotografía profesional de Gustavo Barillas",
       "ui.tabCv": "CV (1 página)",
       "ui.tabCerts": "Certificaciones",
       "ui.langLabel": "Idioma:",
@@ -115,6 +131,7 @@ window.CV_DATA = {
       "certs.title": "Certificaciones y Formación por Escuela",
       "certs.subtitle": "Desglose completo de mis 11 diplomas divididos en núcleo técnico (Software, Cloud & IA) y formación complementaria interdisciplinaria, cada uno con botón directo para ver el diploma en PDF o verificarlo en línea.",
       "certs.backToCv": "Volver al CV (1 página)",
+      "certs.filtersAria": "Filtrar certificaciones por área",
       "certs.filterAll": "Todas (11)",
       "certs.filterCore": "Núcleo Técnico (6)",
       "certs.filterAi": "IA & RAG (3)",
@@ -181,12 +198,15 @@ window.CV_DATA = {
 
       "modal.title": "Gustavo Barillas — Fotografía de Perfil",
       "modal.closeAria": "Cerrar vista ampliada",
+      "modal.imgAlt": "Fotografía ampliada de Gustavo Barillas",
       "modal.caption": "Perito en Informática · Fundación Kinal · Mixco, Guatemala",
 
       "drago.regionAria": "Asistente interactivo de Drago",
       "drago.badge": "Drago · Pyrus",
       "drago.closeAria": "Cerrar asistente de Drago",
       "drago.openAria": "Abrir esfera de Drago",
+      "drago.closedAlt": "Drago en forma de esfera",
+      "drago.openAlt": "Drago desplegado",
       "drago.hint": "Portafolio",
       "drago.speech": "Para ver más de Gustavo, puedes ver su portafolio",
       "drago.ctaSoon": "Ver proyectos en GitHub (Portafolio próximamente)",
@@ -196,8 +216,18 @@ window.CV_DATA = {
 
   en: {
     htmlLang: "en",
-    pdfFile: "pdf/Gustavo-Barillas-CV-EN.pdf",
-    pdfDownloadName: "Gustavo-Barillas-CV-EN.pdf",
+    pdfFile: "pdf/Gustavo-Barillas-Resume-General-EN.pdf",
+    pdfDownloadName: "Gustavo-Barillas-Resume-General-EN.pdf",
+    pdfFiles: {
+      principal: "pdf/Gustavo-Barillas-Resume-General-EN.pdf",
+      backend: "pdf/Gustavo-Barillas-Resume-Backend-EN.pdf",
+      soporte: "pdf/Gustavo-Barillas-Resume-IT-Support-EN.pdf"
+    },
+    pdfDownloadNames: {
+      principal: "Gustavo-Barillas-Resume-General-EN.pdf",
+      backend: "Gustavo-Barillas-Resume-Backend-EN.pdf",
+      soporte: "Gustavo-Barillas-Resume-IT-Support-EN.pdf"
+    },
     whatsappHref: "https://wa.me/50254503290?text=Hi%20Gustavo!%20I%20saw%20your%20resume%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.",
     gmailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Inquiry%20from%20your%20Resume%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20resume%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C",
     mailtoHref: "mailto:efrainbarillas19@gmail.com?subject=Inquiry%20from%20your%20Resume%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20resume%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C",
@@ -218,6 +248,12 @@ window.CV_DATA = {
       soporte: "Four years delivering preventive and corrective support for PCs and printers (Canon & HP DeskJet): hardware/software diagnostics, PC assembly, OS/driver setup, data recovery, and network printing, backed by basic soldering. Complemented by software engineering in Java and MySQL (300-hour internship at Guatemala Congress HR)."
     },
     strings: {
+      "ui.toolbarAria": "Resume controls",
+      "ui.tabsAria": "Resume views",
+      "ui.langAria": "Resume language",
+      "ui.variantAria": "Profile track",
+      "ui.contactAria": "Contact channels and profiles",
+      "ui.photoAlt": "Profile photo of Gustavo Barillas",
       "ui.tabCv": "Resume (1 page)",
       "ui.tabCerts": "Certifications",
       "ui.langLabel": "Language:",
@@ -296,6 +332,7 @@ window.CV_DATA = {
       "certs.title": "Certifications & Training by Academy",
       "certs.subtitle": "Full breakdown of my 11 diplomas organized into Technical Core (Software, Cloud & AI) and Complementary Interdisciplinary Training, each with direct actions to view the PDF diploma or verify online.",
       "certs.backToCv": "Back to 1-page Resume",
+      "certs.filtersAria": "Filter certifications by area",
       "certs.filterAll": "All (11)",
       "certs.filterCore": "Technical Core (6)",
       "certs.filterAi": "AI & RAG (3)",
@@ -362,12 +399,15 @@ window.CV_DATA = {
 
       "modal.title": "Gustavo Barillas — Profile Photo",
       "modal.closeAria": "Close enlarged photo",
+      "modal.imgAlt": "Enlarged profile photo of Gustavo Barillas",
       "modal.caption": "Computer Science Student · Fundación Kinal · Mixco, Guatemala",
 
       "drago.regionAria": "Interactive Drago assistant",
       "drago.badge": "Drago · Pyrus",
       "drago.closeAria": "Close Drago assistant",
       "drago.openAria": "Open Drago Bakugan sphere",
+      "drago.closedAlt": "Drago Bakugan sphere",
+      "drago.openAlt": "Drago expanded",
       "drago.hint": "Portfolio",
       "drago.speech": "Want to see more of Gustavo? Visit his portfolio",
       "drago.ctaSoon": "View GitHub projects (Portfolio coming soon)",

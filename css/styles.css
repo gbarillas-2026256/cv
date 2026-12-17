@@ -261,7 +261,6 @@ a:hover {
   position: relative;
   border-radius: 4px;
   box-shadow: var(--shadow-sheet);
-  overflow: hidden;
 }
 
 /* Barra superior tricolor de marca (Navy -> Cobalto -> Ruby) */
@@ -272,6 +271,7 @@ a:hover {
   left: 0;
   right: 0;
   height: 4px;
+  border-radius: 4px 4px 0 0;
   background: linear-gradient(90deg, var(--navy) 0%, var(--cobalt-mid) 62%, var(--ruby-bright) 100%);
 }
 
@@ -757,7 +757,7 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* Reordenamiento dinámico para variante Soporte TI */
+/* Respaldo visual mientras js/app.js sincroniza el orden real en el DOM */
 body[data-variant="soporte"] #expSupport {
   order: -1;
 }
@@ -1115,6 +1115,7 @@ body[data-variant="soporte"] #stackSupport {
   background: linear-gradient(135deg, var(--ruby), #F43F5E);
 }
 
+.school-header h3,
 .school-header h4 {
   margin: 0;
   font-size: 10pt;
@@ -1169,6 +1170,7 @@ body[data-variant="soporte"] #stackSupport {
   gap: 10px;
 }
 
+.cert-card-top h4,
 .cert-card-top h5 {
   margin: 0;
   font-size: 9.2pt;
@@ -1739,6 +1741,10 @@ body[data-variant="soporte"] #stackSupport {
   .edu-expand-btn,
   .certs-panel {
     display: none !important;
+  }
+
+  .email-dropdown {
+    position: static !important;
   }
 
   .email-print-link {

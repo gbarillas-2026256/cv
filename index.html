@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Currículum interactivo de Gustavo Barillas: Desarrollador de Software Junior (Java, MySQL, Web) y Soporte Técnico TI — Fundación Kinal.">
   <meta name="author" content="Gustavo Barillas">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cv.efrainbarillas19.workers.dev/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M0 0h64v7H0z' fill='%23E11D48'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='27' fill='%23FFFFFF'%3EGB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_GT">
+  <meta property="og:title" content="Gustavo Barillas — Desarrollador de Software Junior &amp; Soporte TI">
+  <meta property="og:description" content="Currículum interactivo de Gustavo Barillas: Desarrollador de Software Junior (Java, MySQL, Web) y Soporte Técnico TI — Fundación Kinal.">
+  <meta property="og:url" content="https://cv.efrainbarillas19.workers.dev/">
+  <meta property="og:image" content="https://cv.efrainbarillas19.workers.dev/assets/perfil-gustavo.jpg">
+  <meta property="og:image:alt" content="Fotografía profesional de Gustavo Barillas">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gustavo Barillas — Desarrollador de Software Junior &amp; Soporte TI">
+  <meta name="twitter:description" content="Currículum interactivo de Gustavo Barillas: Desarrollador de Software Junior (Java, MySQL, Web) y Soporte Técnico TI.">
+  <meta name="twitter:image" content="https://cv.efrainbarillas19.workers.dev/assets/perfil-gustavo.jpg">
   <title>Gustavo-Barillas-CV-Principal-ES</title>
 
   <!-- Google Fonts (Inter) con respaldo limpio del sistema para impresión offline/ATS -->
@@ -21,29 +34,29 @@
 <body data-variant="principal" data-lang="es" data-tab="cv">
 
   <!-- Barra de controles interactivos (visible solo en pantalla, oculta al imprimir PDF) -->
-  <div class="toolbar" role="region" aria-label="Controles del currículum">
+  <div class="toolbar" role="region" aria-label="Controles del currículum" data-i18n-aria="ui.toolbarAria">
     <div class="toolbar-inner">
 
       <!-- Navegación entre vista CV (1 hoja) y desglose de Certificaciones -->
-      <div class="toolbar-group" role="tablist" aria-label="Vistas del currículum">
-        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCv" role="tab" data-tab-btn="cv" aria-selected="true" aria-pressed="true" data-i18n="ui.tabCv">
+      <div class="toolbar-group" role="tablist" aria-label="Vistas del currículum" data-i18n-aria="ui.tabsAria">
+        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCv" role="tab" data-tab-btn="cv" aria-selected="true" aria-controls="cvSheet" data-i18n="ui.tabCv">
           CV (1 página)
         </button>
-        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCerts" role="tab" data-tab-btn="certs" aria-selected="false" aria-pressed="false">
+        <button type="button" class="ctrl-btn ctrl-btn--tab" id="tabBtnCerts" role="tab" data-tab-btn="certs" aria-selected="false" aria-controls="certsPanel">
           <span data-i18n="ui.tabCerts">Certificaciones</span>
           <span class="tab-count">11</span>
         </button>
       </div>
 
       <!-- Selector de idioma ES / EN -->
-      <div class="toolbar-group" role="group" aria-label="Idioma del currículum">
+      <div class="toolbar-group" role="group" aria-label="Idioma del currículum" data-i18n-aria="ui.langAria">
         <span class="toolbar-label" data-i18n="ui.langLabel">Idioma:</span>
         <button type="button" class="ctrl-btn" data-lang-btn="es" aria-pressed="true">ES</button>
         <button type="button" class="ctrl-btn" data-lang-btn="en" aria-pressed="false">EN</button>
       </div>
 
       <!-- Variantes de enfoque profesional -->
-      <div class="toolbar-group" role="group" aria-label="Versión del perfil">
+      <div class="toolbar-group" role="group" aria-label="Versión del perfil" data-i18n-aria="ui.variantAria">
         <span class="toolbar-label" data-i18n="ui.variantLabel">Enfoque:</span>
         <button type="button" class="ctrl-btn" data-variant-btn="principal" aria-pressed="true" data-i18n="ui.varPrincipal">Principal</button>
         <button type="button" class="ctrl-btn" data-variant-btn="backend" aria-pressed="false" data-i18n="ui.varBackend">A: Backend (Java · MySQL)</button>
@@ -53,7 +66,7 @@
       <!-- Acciones rápidas: Foto, Descarga ATS PDF, Imprimir -->
       <div class="toolbar-group">
         <button type="button" class="ctrl-btn" id="togglePhotoBtn" aria-pressed="false" data-i18n="ui.hidePhoto">Ocultar foto</button>
-        <a class="ctrl-btn ctrl-btn--ruby" id="downloadPdfLink" href="pdf/Gustavo-Barillas-CV-ES.pdf" download="Gustavo-Barillas-CV-ES.pdf">
+        <a class="ctrl-btn ctrl-btn--ruby" id="downloadPdfLink" href="pdf/Gustavo-Barillas-CV-Principal-ES.pdf" download="Gustavo-Barillas-CV-Principal-ES.pdf">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -72,7 +85,7 @@
       </div>
 
       <!-- Indicador en vivo de ajuste a 1 página Carta -->
-      <div class="toolbar-status">
+      <div class="toolbar-status" id="toolbarStatus">
         <span id="pageStatus" class="status-pill status-pill--ok" role="status" aria-live="polite" data-i18n="ui.fitOk">✓ 1 página Carta</span>
       </div>
     </div>
@@ -102,10 +115,10 @@
         </div>
 
         <h1 class="cv-name">GUSTAVO BARILLAS</h1>
-        <p class="cv-headline" id="cvHeadline" data-i18n="header.headline">Desarrollador de Software Junior (Java · MySQL · Web) | Soporte TI</p>
+        <p class="cv-headline" id="cvHeadline">Desarrollador de Software Junior (Java · MySQL · Web) | Soporte TI</p>
 
         <!-- Botones de contacto con logotipos vectoriales y enlaces reales -->
-        <nav class="contact-actions" aria-label="Canales de contacto y perfiles">
+        <nav class="contact-actions" aria-label="Canales de contacto y perfiles" data-i18n-aria="ui.contactAria">
           <a class="action-btn action-btn--whatsapp"
              id="whatsappBtn"
              href="https://wa.me/50254503290?text=%C2%A1Hola%20Gustavo!%20Vi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad."
@@ -122,7 +135,6 @@
             <button type="button"
                     class="action-btn action-btn--email"
                     id="emailTriggerBtn"
-                    aria-haspopup="menu"
                     aria-expanded="false"
                     aria-controls="emailMenu">
               <svg class="icon-svg icon-brand-ruby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -147,10 +159,9 @@
             </a>
 
             <!-- Menú desplegable de opciones de correo -->
-            <div class="email-menu" id="emailMenu" role="menu" aria-labelledby="emailTriggerBtn" hidden>
+            <div class="email-menu" id="emailMenu" aria-labelledby="emailTriggerBtn" hidden>
               <a class="email-menu-item email-menu-item--gmail"
                  id="gmailComposeLink"
-                 role="menuitem"
                  href="https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C"
                  target="_blank"
                  rel="noopener noreferrer">
@@ -164,7 +175,7 @@
                 </span>
               </a>
 
-              <button type="button" class="email-menu-item" id="copyEmailMenuBtn" role="menuitem">
+              <button type="button" class="email-menu-item" id="copyEmailMenuBtn">
                 <svg class="icon-svg icon-brand-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -177,7 +188,6 @@
 
               <a class="email-menu-item"
                  id="mailtoComposeLink"
-                 role="menuitem"
                  href="mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C">
                 <svg class="icon-svg icon-brand-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -217,7 +227,7 @@
                 id="photoModalTrigger"
                 aria-label="Ampliar fotografía de Gustavo Barillas"
                 data-i18n-aria="ui.openPhotoAria">
-          <img id="cvPhoto" src="assets/perfil-gustavo.jpg" alt="Fotografía profesional de Gustavo Barillas">
+          <img id="cvPhoto" src="assets/perfil-gustavo.jpg" alt="Fotografía profesional de Gustavo Barillas" data-i18n-alt="ui.photoAlt">
           <span class="photo-zoom-hint" aria-hidden="true">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/>
@@ -237,7 +247,7 @@
       <!-- 1. Resumen Profesional -->
       <section class="cv-section" aria-labelledby="sec-summary">
         <h2 id="sec-summary" data-i18n="sections.summary">Resumen profesional</h2>
-        <p class="summary-text" id="summaryText" data-i18n="summary.body">
+        <p class="summary-text" id="summaryText">
           Estudiante de Informática en Fundación Kinal (inicio ene 2026; ingresa a 5.º Perito en 2027). Completé 300 horas de práctica en RRHH del Congreso de la República desarrollando una aplicación Java/MySQL con cifrado TLS, pruebas unitarias e instalador nativo. Sumo 4 años de soporte técnico en PC e impresoras, base web (HTML, CSS, JS, Node.js) y formación certificada en RAG y AWS.
         </p>
       </section>
@@ -245,7 +255,7 @@
       <!-- 2. Stack Técnico (Separación honesta y clara para reclutadores) -->
       <section class="cv-section" aria-labelledby="sec-stack">
         <h2 id="sec-stack" data-i18n="sections.stack">Stack técnico</h2>
-        <ul class="stack-list">
+        <ul class="stack-list" id="stackList">
           <li id="stackReal">
             <strong data-i18n="stack.realLabel">Probado en proyectos reales:</strong>
             <span data-i18n="stack.realValue">Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, procedimientos almacenados, vistas, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub.</span>
@@ -436,7 +446,7 @@
       <div class="certs-hero-top">
         <div>
           <span class="kinal-badge" data-i18n="certs.eyebrow">11 credenciales documentadas · 2022–2026</span>
-          <h2 class="certs-title" data-i18n="certs.title">Certificaciones y Formación por Escuela</h2>
+          <h1 class="certs-title" data-i18n="certs.title">Certificaciones y Formación por Escuela</h1>
           <p class="certs-subtitle" data-i18n="certs.subtitle">
             Desglose completo de mis 11 diplomas divididos en núcleo técnico (Software, Cloud &amp; IA) y formación complementaria interdisciplinaria, cada uno con botón directo para ver el diploma en PDF o verificarlo en línea.
           </p>
@@ -451,7 +461,7 @@
       </div>
 
       <!-- Filtros interactivos por bloque y área -->
-      <div class="cert-filters" role="group" aria-label="Filtrar certificaciones por área">
+      <div class="cert-filters" role="group" aria-label="Filtrar certificaciones por área" data-i18n-aria="certs.filtersAria">
         <button type="button" class="filter-chip" data-cert-filter="all" aria-pressed="true" data-i18n="certs.filterAll">Todas (11)</button>
         <button type="button" class="filter-chip" data-cert-filter="core" aria-pressed="false" data-i18n="certs.filterCore">Núcleo Técnico (6)</button>
         <button type="button" class="filter-chip" data-cert-filter="ai" aria-pressed="false" data-i18n="certs.filterAi">IA &amp; RAG (3)</button>
@@ -469,7 +479,7 @@
       <div class="certs-block" data-certs-block>
         <div class="certs-block-head">
           <span class="block-pill block-pill--core" data-i18n="certs.blockABadge">Bloque A</span>
-          <h3 class="certs-block-title" data-i18n="certs.blockATitle">Núcleo Técnico: Software, Cloud &amp; IA (6)</h3>
+          <h2 class="certs-block-title" data-i18n="certs.blockATitle">Núcleo Técnico: Software, Cloud &amp; IA (6)</h2>
         </div>
 
         <div class="schools-stack">
@@ -478,7 +488,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot"></span>
-                <h4>Commit Academy</h4>
+                <h3>Commit Academy</h3>
               </div>
               <span class="school-tag" data-i18n="certs.commitTag">Con examen aprobado · Verificación oficial</span>
             </div>
@@ -486,7 +496,7 @@
               <div class="cert-card" data-cert-tags="core ai">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c1Title">Taller de RAG (AI Engineering)</h5>
+                    <h4 data-i18n="certs.c1Title">Taller de RAG (AI Engineering)</h4>
                     <p class="cert-meta" data-i18n="certs.c1Meta">16 nov 2026 · Examen aprobado · ID: cert__RGb15C3xR</p>
                   </div>
                   <div class="cert-actions">
@@ -513,7 +523,7 @@
               <div class="cert-card" data-cert-tags="core cloud">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c2Title">Fundamentos de AWS: Cloud, Serverless y Operación</h5>
+                    <h4 data-i18n="certs.c2Title">Fundamentos de AWS: Cloud, Serverless y Operación</h4>
                     <p class="cert-meta" data-i18n="certs.c2Meta">19 sep 2026 · Test "Examen Jornadas Cloud" · ID: cert__C6sGRdOEM</p>
                   </div>
                   <div class="cert-actions">
@@ -544,7 +554,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot"></span>
-                <h4>Platzi</h4>
+                <h3>Platzi</h3>
               </div>
               <span class="school-tag" data-i18n="certs.platziTag">Curso aprobado · Perfil público</span>
             </div>
@@ -552,7 +562,7 @@
               <div class="cert-card" data-cert-tags="core ai">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c3Title">Introducción a la Inteligencia Artificial</h5>
+                    <h4 data-i18n="certs.c3Title">Introducción a la Inteligencia Artificial</h4>
                     <p class="cert-meta" data-i18n="certs.c3Meta">10 nov 2026 · 12 horas · Cód.: d56692ac-80d2-4a7c-a3ff-c6eae2fbb68e</p>
                   </div>
                   <div class="cert-actions">
@@ -583,7 +593,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot"></span>
-                <h4>Konstruedu · Dionisio Romero University</h4>
+                <h3>Konstruedu · Dionisio Romero University</h3>
               </div>
               <span class="school-tag" data-i18n="certs.konstruTag">Curso intensivo aprobado · ID verificable</span>
             </div>
@@ -591,7 +601,7 @@
               <div class="cert-card" data-cert-tags="core ai">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c4Title">Curso Intensivo: Inteligencia Artificial para Ingenieros</h5>
+                    <h4 data-i18n="certs.c4Title">Curso Intensivo: Inteligencia Artificial para Ingenieros</h4>
                     <p class="cert-meta" data-i18n="certs.c4Meta">07 nov 2026 · 4 horas académicas · ID: da146118-dad8-11f1-b906-02ffd23b0137</p>
                   </div>
                   <div class="cert-actions">
@@ -622,7 +632,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot"></span>
-                <h4>BIG school (MoureDev &amp; BIGSEO)</h4>
+                <h3>BIG school (MoureDev &amp; BIGSEO)</h3>
               </div>
               <span class="school-tag" data-i18n="certs.bigTag">Jornadas prácticas · Desarrollo &amp; Web</span>
             </div>
@@ -630,7 +640,7 @@
               <div class="cert-card" data-cert-tags="core dev">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c5Title">Iniciación al Desarrollo con IA — MoureDev &amp; BIG school</h5>
+                    <h4 data-i18n="certs.c5Title">Iniciación al Desarrollo con IA — MoureDev &amp; BIG school</h4>
                     <p class="cert-meta" data-i18n="certs.c5Meta">30 oct 2026 · 4 horas · Certificado de asistencia</p>
                   </div>
                   <div class="cert-actions">
@@ -649,7 +659,7 @@
               <div class="cert-card" data-cert-tags="core dev">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c6Title">Curso de SEO con IA — BIGSEO &amp; BIG school</h5>
+                    <h4 data-i18n="certs.c6Title">Curso de SEO con IA — BIGSEO &amp; BIG school</h4>
                     <p class="cert-meta" data-i18n="certs.c6Meta">17 nov 2026 · 6 horas · Certificado de asistencia</p>
                   </div>
                   <div class="cert-actions">
@@ -675,7 +685,7 @@
       <div class="certs-block" data-certs-block>
         <div class="certs-block-head">
           <span class="block-pill block-pill--comp" data-i18n="certs.blockBBadge">Bloque B</span>
-          <h3 class="certs-block-title" data-i18n="certs.blockBTitle">Formación Complementaria e Interdisciplinaria (5)</h3>
+          <h2 class="certs-block-title" data-i18n="certs.blockBTitle">Formación Complementaria e Interdisciplinaria (5)</h2>
         </div>
 
         <div class="schools-stack">
@@ -684,7 +694,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot school-dot--comp"></span>
-                <h4>Universidad Galileo · Instituto de Recursos Energéticos (IRE)</h4>
+                <h3>Universidad Galileo · Instituto de Recursos Energéticos (IRE)</h3>
               </div>
               <span class="school-tag school-tag--comp" data-i18n="certs.galileoTag">MasterClass · Constancia de asistencia</span>
             </div>
@@ -692,7 +702,7 @@
               <div class="cert-card cert-card--comp" data-cert-tags="comp">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c7Title">MasterClass: "Aplicaciones de IA para el desarrollo, operación y gestión de proyectos energéticos"</h5>
+                    <h4 data-i18n="certs.c7Title">MasterClass: "Aplicaciones de IA para el desarrollo, operación y gestión de proyectos energéticos"</h4>
                     <p class="cert-meta" data-i18n="certs.c7Meta">21 nov 2026 · 3 horas · Charla informativa e introductoria (IRE)</p>
                   </div>
                   <div class="cert-actions">
@@ -715,7 +725,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot school-dot--comp"></span>
-                <h4>BIG school · D|C</h4>
+                <h3>BIG school · D|C</h3>
               </div>
               <span class="school-tag school-tag--comp" data-i18n="certs.bigLawTag">Jornadas sectoriales · Certificado de asistencia</span>
             </div>
@@ -723,7 +733,7 @@
               <div class="cert-card cert-card--comp" data-cert-tags="comp">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c8Title">Inteligencia Artificial para Profesionales del Derecho</h5>
+                    <h4 data-i18n="certs.c8Title">Inteligencia Artificial para Profesionales del Derecho</h4>
                     <p class="cert-meta" data-i18n="certs.c8Meta">15 nov 2026 · 4 horas · Certificado de asistencia</p>
                   </div>
                   <div class="cert-actions">
@@ -746,7 +756,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot school-dot--comp"></span>
-                <h4>Netzun</h4>
+                <h3>Netzun</h3>
               </div>
               <span class="school-tag school-tag--comp" data-i18n="certs.netzunTag">Charla online · Código impreso</span>
             </div>
@@ -754,7 +764,7 @@
               <div class="cert-card cert-card--comp" data-cert-tags="comp">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c9Title">Inteligencia Artificial aplicada a Recursos Humanos</h5>
+                    <h4 data-i18n="certs.c9Title">Inteligencia Artificial aplicada a Recursos Humanos</h4>
                     <p class="cert-meta" data-i18n="certs.c9Meta">18 nov 2026 · Charla online · Cód.: 13D96A7F</p>
                   </div>
                   <div class="cert-actions">
@@ -777,7 +787,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot school-dot--comp"></span>
-                <h4>CenteIA Education</h4>
+                <h3>CenteIA Education</h3>
               </div>
               <span class="school-tag school-tag--comp" data-i18n="certs.centeiaTag">Evento intensivo · Certificado de asistencia</span>
             </div>
@@ -785,7 +795,7 @@
               <div class="cert-card cert-card--comp" data-cert-tags="comp">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c10Title">Evento "Tu Segundo Yo 24/7"</h5>
+                    <h4 data-i18n="certs.c10Title">Evento "Tu Segundo Yo 24/7"</h4>
                     <p class="cert-meta" data-i18n="certs.c10Meta">26 – 28 oct 2026 · 3 clases en directo sobre IA</p>
                   </div>
                   <div class="cert-actions">
@@ -808,7 +818,7 @@
             <div class="school-header">
               <div class="school-name-wrap">
                 <span class="school-dot school-dot--comp"></span>
-                <h4>Platzi</h4>
+                <h3>Platzi</h3>
               </div>
               <span class="school-tag school-tag--comp" data-i18n="certs.platziMethodTag">Metodología de estudio · No equivale a MCER</span>
             </div>
@@ -816,7 +826,7 @@
               <div class="cert-card cert-card--comp" data-cert-tags="comp">
                 <div class="cert-card-top">
                   <div>
-                    <h5 data-i18n="certs.c11Title">Course of Strategies to Learn English Online</h5>
+                    <h4 data-i18n="certs.c11Title">Course of Strategies to Learn English Online</h4>
                     <p class="cert-meta" data-i18n="certs.c11Meta">25 oct 2022 · 7 horas · Cód.: 784aac3b-be03-4045-83c6-a7e2dcaf8be7</p>
                   </div>
                   <div class="cert-actions">
@@ -865,7 +875,7 @@
         </button>
       </div>
       <div class="dialog-media">
-        <img src="assets/perfil-gustavo.jpg" alt="Fotografía ampliada de Gustavo Barillas">
+        <img src="assets/perfil-gustavo.jpg" alt="Fotografía ampliada de Gustavo Barillas" data-i18n-alt="modal.imgAlt">
       </div>
       <p class="dialog-caption" data-i18n="modal.caption">Perito en Informática · Fundación Kinal · Mixco, Guatemala</p>
     </div>
@@ -905,8 +915,8 @@
             aria-controls="dragoBubble"
             aria-label="Abrir esfera de Drago"
             data-i18n-aria="drago.openAria">
-      <img class="drago-sprite drago-sprite--closed" id="dragoClosedImg" src="assets/drago-cerrado.png" alt="Drago en forma de esfera">
-      <img class="drago-sprite drago-sprite--open" id="dragoOpenImg" src="assets/drago-abierto.png" alt="Drago desplegado" hidden>
+      <img class="drago-sprite drago-sprite--closed" id="dragoClosedImg" src="assets/drago-cerrado.png" alt="Drago en forma de esfera" data-i18n-alt="drago.closedAlt">
+      <img class="drago-sprite drago-sprite--open" id="dragoOpenImg" src="assets/drago-abierto.png" alt="Drago desplegado" data-i18n-alt="drago.openAlt" hidden>
       <span class="drago-hint" data-i18n="drago.hint">Portafolio</span>
     </button>
   </aside>
