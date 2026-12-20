@@ -87,9 +87,9 @@ window.CV_DATA = {
       "sections.languages": "Idiomas",
 
       "stack.realLabel": "Probado en proyectos reales:",
-      "stack.realValue": "Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, procedimientos almacenados, vistas, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub.",
+      "stack.realValue": "Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, procedimientos almacenados, vistas, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub; desarrollo asistido por IA (flujo multi-modelo).",
       "stack.learningLabel": "En formación y próxima implementación:",
-      "stack.learningValue": "React, PHP, Spring Boot (próxima aplicación web), AWS (EC2, S3, Lambda, API Gateway, DynamoDB), RAG (embeddings, bases vectoriales), patrones agénticos y servidores MCP; desarrollo asistido con IA.",
+      "stack.learningValue": "React, PHP, Spring Boot (próxima aplicación web), AWS (EC2, S3, Lambda, API Gateway, DynamoDB), fundamentos de RAG (teoría: chunking, embeddings, pgvector), patrones agénticos y servidores MCP.",
       "stack.supportLabel": "Soporte TI y hardware:",
       "stack.supportValue": "Diagnóstico hardware/software, ensamblaje y mantenimiento de PC, reparación de impresoras (Canon y HP DeskJet), recuperación de datos y SO, redes de impresoras, soldadura básica.",
 
@@ -125,7 +125,7 @@ window.CV_DATA = {
       "lang.esLabel": "Español:",
       "lang.esVal": "Nativo",
       "lang.enLabel": "Inglés:",
-      "lang.enVal": "Funcional técnico y conversacional (lectura fluida de documentación y comprensión auditiva; certificación MCER pendiente)",
+      "lang.enVal": "A2 general / B1 en lectura técnica (documentación y subtítulos en inglés; test diagnóstico Platzi)",
 
       "certs.eyebrow": "11 credenciales documentadas · 2022–2026",
       "certs.title": "Certificaciones y Formación por Escuela",
@@ -288,9 +288,9 @@ window.CV_DATA = {
       "sections.languages": "Languages",
 
       "stack.realLabel": "Proven in real projects:",
-      "stack.realValue": "Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, stored procedures, views, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub.",
+      "stack.realValue": "Java 21, JavaFX 21 (FXML), MySQL 8.0.46 / 8.4 (triggers, stored procedures, views, TLS), JDBC, HikariCP, BCrypt, Apache POI, ZXing, HTML5, CSS3, JavaScript, Node.js, JUnit 5, Mockito, Maven, Git, GitHub; AI-assisted dev (multi-model workflow).",
       "stack.learningLabel": "In training & next web stack:",
-      "stack.learningValue": "React, PHP, Spring Boot (upcoming web app), AWS (EC2, S3, Lambda, API Gateway, DynamoDB), RAG architectures (embeddings, vector stores), agentic patterns & MCP servers; AI-assisted development workflow.",
+      "stack.learningValue": "React, PHP, Spring Boot (upcoming web app), AWS (EC2, S3, Lambda, API Gateway, DynamoDB), RAG fundamentals (theory: chunking, embeddings, pgvector), agentic patterns & MCP servers.",
       "stack.supportLabel": "IT support & hardware:",
       "stack.supportValue": "Hardware/software diagnostics, PC assembly & maintenance, printer repair (Canon & HP DeskJet), OS & data recovery, network printing, basic soldering.",
 
@@ -326,7 +326,7 @@ window.CV_DATA = {
       "lang.esLabel": "Spanish:",
       "lang.esVal": "Native",
       "lang.enLabel": "English:",
-      "lang.enVal": "Functional technical & conversational (fluent documentation reading and strong listening comprehension; CEFR test pending)",
+      "lang.enVal": "Elementary / Pre-intermediate (A2 overall · B1 technical reading; documentation & English captions)",
 
       "certs.eyebrow": "11 documented credentials · 2022–2026",
       "certs.title": "Certifications & Training by Academy",
