@@ -894,6 +894,51 @@ body[data-variant="soporte"] #stackSupport {
   transform: translateY(-1px);
 }
 
+.web-projects-bar {
+  margin: 0;
+  padding: 2.5pt 6pt;
+  border: 1px dashed var(--rule);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 7.25pt;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  break-inside: avoid;
+}
+
+.web-projects-bar strong {
+  color: var(--navy);
+}
+
+.web-projects-bar a {
+  font-weight: 700;
+  color: var(--cobalt-mid);
+}
+
+.cv-footer {
+  max-width: 8.5in;
+  margin: 0 auto 22px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #E2E8F0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cv-footer a {
+  color: #93C5FD;
+  font-weight: 600;
+}
+
+.cv-footer a:hover {
+  color: #FFFFFF;
+}
+
 /* Enlaces de verificación en Certificaciones */
 .cert-list li {
   line-height: 1.38;
@@ -1739,7 +1784,8 @@ body[data-variant="soporte"] #stackSupport {
   .toast,
   .drago-assistant,
   .edu-expand-btn,
-  .certs-panel {
+  .certs-panel,
+  .cv-footer {
     display: none !important;
   }
 

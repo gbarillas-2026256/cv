@@ -85,6 +85,7 @@
   };
 
   let toastTimer = null;
+  let titleBeforePrint = document.title;
 
   /**
    * Actualiza los parámetros de URL sin recargar la página ni romper `file://`.
@@ -552,6 +553,17 @@
         }
       });
     }
+
+    window.addEventListener("beforeprint", () => {
+      titleBeforePrint = document.title;
+      const langPack = DATA[state.lang];
+      document.title = state.tab === "certs"
+        ? (langPack.certsPdfTitle || langPack.certsTitle)
+        : ((langPack.pdfTitles && langPack.pdfTitles[state.variant]) || langPack.variantTitles[state.variant]);
+    });
+    window.addEventListener("afterprint", () => {
+      document.title = titleBeforePrint;
+    });
 
     window.addEventListener("resize", updatePageFitStatus);
     window.addEventListener("load", updatePageFitStatus);

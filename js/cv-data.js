@@ -9,7 +9,7 @@ window.PORTFOLIO_CONFIG = {
 
 /**
  * Datos estructurados y bilingües (ES / EN) del CV de Gustavo Barillas.
- * Fuente de verdad verificada: proyectos locales, 11 certificados PDF y borrador aprobado.
+ * Fuente de verdad verificada: proyectos locales, 12 certificados PDF y borrador aprobado.
  * Expuesto como `window.CV_DATA` para funcionar de forma idéntica en `http://` y `file://`.
  */
 window.CV_DATA = {
@@ -31,11 +31,17 @@ window.CV_DATA = {
     gmailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C",
     mailtoHref: "mailto:efrainbarillas19@gmail.com?subject=Contacto%20desde%20tu%20CV%20%E2%80%94%20Gustavo%20Barillas&body=Hola%20Gustavo%2C%0A%0AVi%20tu%20CV%20y%20me%20interesa%20conversar%20contigo%20sobre%20una%20oportunidad.%0A%0ASaludos%2C",
     variantTitles: {
+      principal: "Gustavo Barillas — Desarrollador Junior, Web & Soporte TI",
+      backend: "Gustavo Barillas — Backend Java & MySQL",
+      soporte: "Gustavo Barillas — Soporte Técnico TI"
+    },
+    pdfTitles: {
       principal: "Gustavo-Barillas-CV-Principal-ES",
       backend: "Gustavo-Barillas-CV-Backend-ES",
       soporte: "Gustavo-Barillas-CV-Soporte-TI-ES"
     },
-    certsTitle: "Gustavo-Barillas-Certificaciones-ES",
+    certsTitle: "Certificaciones — Gustavo Barillas",
+    certsPdfTitle: "Gustavo-Barillas-Certificaciones-ES",
     headlines: {
       principal: "Desarrollador de Software Junior (Java · MySQL · Web) | Soporte TI",
       backend: "Desarrollador Backend Junior (Java 21 · MySQL 8.4 · JDBC · Node.js)",
@@ -111,8 +117,11 @@ window.CV_DATA = {
       "proj.cineB2": "Venta de boletos, generación y validación de códigos QR, corte de caja y jerarquía de solicitudes; 73 pruebas unitarias (0 fallos) y regresión SQL.",
       "proj.invTitle": "Inventario RRHH — Gestión Institucional",
       "proj.invB1": "Control integral de inventario, compras, ingresos, devoluciones, bitácora, visitas y carnets, y calendario de ausencias (arquitectura y seguridad en Experiencia).",
+      "proj.webLabel": "Proyectos web en vivo:",
+      "proj.webSolenneDesc": "(HTML/CSS/JS, Supabase, Cloudflare, CSP/HSTS, GEO)",
+      "proj.webChaosDesc": "(React 18, Vite 6, FastAPI, Supabase)",
 
-      "edu.expandBtn": "Desglosar por escuela (11)",
+      "edu.expandBtn": "Desglosar por escuela (12)",
       "edu.degree": "Perito en Informática",
       "edu.school": "— Centro Educativo Técnico Laboral Fundación Kinal",
       "edu.date": "Ene 2026 – en curso (5.º Perito 2027)",
@@ -127,22 +136,22 @@ window.CV_DATA = {
       "lang.enLabel": "Inglés:",
       "lang.enVal": "A2 general / B1 en lectura técnica (documentación y subtítulos en inglés; test diagnóstico Platzi)",
 
-      "certs.eyebrow": "11 credenciales documentadas · 2022–2026",
+      "certs.eyebrow": "12 credenciales documentadas · 2022–2026",
       "certs.title": "Certificaciones y Formación por Escuela",
-      "certs.subtitle": "Desglose completo de mis 11 diplomas divididos en núcleo técnico (Software, Cloud & IA) y formación complementaria interdisciplinaria, cada uno con botón directo para ver el diploma en PDF o verificarlo en línea.",
+      "certs.subtitle": "Desglose completo de mis 12 diplomas divididos en núcleo técnico (Software, Cloud & IA) y formación complementaria interdisciplinaria, cada uno con botón directo para ver el diploma en PDF o verificarlo en línea.",
       "certs.backToCv": "Volver al CV (1 página)",
       "certs.filtersAria": "Filtrar certificaciones por área",
-      "certs.filterAll": "Todas (11)",
+      "certs.filterAll": "Todas (12)",
       "certs.filterCore": "Núcleo Técnico (6)",
       "certs.filterAi": "IA & RAG (3)",
       "certs.filterCloud": "Cloud AWS (1)",
       "certs.filterDev": "Desarrollo & Web (2)",
-      "certs.filterComp": "Complementaria (5)",
+      "certs.filterComp": "Complementaria (6)",
 
       "certs.blockABadge": "Bloque A",
       "certs.blockATitle": "Núcleo Técnico: Software, Cloud & IA (6)",
       "certs.blockBBadge": "Bloque B",
-      "certs.blockBTitle": "Formación Complementaria e Interdisciplinaria (5)",
+      "certs.blockBTitle": "Formación Complementaria e Interdisciplinaria (6)",
 
       "certs.commitTag": "Con examen aprobado · Verificación oficial",
       "certs.platziTag": "Curso aprobado · Perfil público",
@@ -150,6 +159,7 @@ window.CV_DATA = {
       "certs.bigTag": "Jornadas prácticas · Desarrollo & Web",
       "certs.galileoTag": "MasterClass · Constancia de asistencia",
       "certs.bigLawTag": "Jornadas sectoriales · Certificado de asistencia",
+      "certs.bigSalesTag": "Evento en vivo · Certificado de asistencia",
       "certs.netzunTag": "Charla online · Código impreso",
       "certs.centeiaTag": "Evento intensivo · Certificado de asistencia",
       "certs.platziMethodTag": "Metodología de estudio · No equivale a MCER",
@@ -192,9 +202,12 @@ window.CV_DATA = {
       "certs.c11Title": "Course of Strategies to Learn English Online",
       "certs.c11Meta": "25 oct 2022 · 7 horas · Cód.: 784aac3b-be03-4045-83c6-a7e2dcaf8be7",
       "certs.c11Desc": "Metodología y hábitos para el aprendizaje autónomo de inglés en línea; presentado con transparencia como formación de método y no como certificación oficial de nivel MCER.",
+      "certs.c12Title": "Evento \"Vender o Desaparecer\" — Isra Bravo & BIG school",
+      "certs.c12Meta": "15 dic 2026 · 2 horas · Certificado de asistencia",
+      "certs.c12Desc": "Sesión práctica de ventas, persuasión y comunicación comercial dirigida por Isra Bravo (con Romuald Fons, CEO de BIG group).",
 
       "certs.roadmapTitle": "Nota para el Portafolio Web:",
-      "certs.roadmapBody": "Los 11 diplomas ya están enlazados en PDF aquí; en el próximo portafolio web contarán además con galería visual interactiva con miniaturas, apuntes técnicos de estudio (RAG, AWS, MCPs) y trazabilidad por proyecto.",
+      "certs.roadmapBody": "Los 12 diplomas ya están enlazados en PDF aquí; en el próximo portafolio web contarán además con galería visual interactiva con miniaturas, apuntes técnicos de estudio (RAG, AWS, MCPs) y trazabilidad por proyecto.",
 
       "modal.title": "Gustavo Barillas — Fotografía de Perfil",
       "modal.closeAria": "Cerrar vista ampliada",
@@ -232,11 +245,17 @@ window.CV_DATA = {
     gmailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=efrainbarillas19%40gmail.com&su=Inquiry%20from%20your%20Resume%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20resume%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C",
     mailtoHref: "mailto:efrainbarillas19@gmail.com?subject=Inquiry%20from%20your%20Resume%20%E2%80%94%20Gustavo%20Barillas&body=Hi%20Gustavo%2C%0A%0AI%20saw%20your%20resume%20and%20would%20like%20to%20talk%20with%20you%20about%20an%20opportunity.%0A%0ABest%20regards%2C",
     variantTitles: {
+      principal: "Gustavo Barillas — Junior Software Developer, Web & IT Support",
+      backend: "Gustavo Barillas — Junior Backend Developer (Java & MySQL)",
+      soporte: "Gustavo Barillas — IT Support Technician"
+    },
+    pdfTitles: {
       principal: "Gustavo-Barillas-Resume-General-EN",
       backend: "Gustavo-Barillas-Resume-Backend-EN",
       soporte: "Gustavo-Barillas-Resume-IT-Support-EN"
     },
-    certsTitle: "Gustavo-Barillas-Certifications-EN",
+    certsTitle: "Certifications — Gustavo Barillas",
+    certsPdfTitle: "Gustavo-Barillas-Certifications-EN",
     headlines: {
       principal: "Junior Software Developer (Java · MySQL · Web) | IT Support",
       backend: "Junior Backend Developer (Java 21 · MySQL 8.4 · JDBC · Node.js)",
@@ -312,8 +331,11 @@ window.CV_DATA = {
       "proj.cineB2": "Ticket sales, QR code generation & validation, cash-register closing, and request hierarchy; 73 unit tests (0 failures) plus SQL regression checks.",
       "proj.invTitle": "Inventario RRHH — Institutional Asset Control",
       "proj.invB1": "End-to-end control of inventory, purchasing, returns, audit log, visitor/ID printing, and leave calendar (architecture & security detailed in Experience).",
+      "proj.webLabel": "Live web projects:",
+      "proj.webSolenneDesc": "(HTML/CSS/JS, Supabase, Cloudflare, CSP/HSTS, GEO)",
+      "proj.webChaosDesc": "(React 18, Vite 6, FastAPI, Supabase)",
 
-      "edu.expandBtn": "View by academy (11)",
+      "edu.expandBtn": "View by academy (12)",
       "edu.degree": "Computer Science Technical Diploma (Perito)",
       "edu.school": "— Fundación Kinal Technical Center",
       "edu.date": "Jan 2026 – Present (5th Year 2027)",
@@ -328,22 +350,22 @@ window.CV_DATA = {
       "lang.enLabel": "English:",
       "lang.enVal": "Elementary / Pre-intermediate (A2 overall · B1 technical reading; documentation & English captions)",
 
-      "certs.eyebrow": "11 documented credentials · 2022–2026",
+      "certs.eyebrow": "12 documented credentials · 2022–2026",
       "certs.title": "Certifications & Training by Academy",
-      "certs.subtitle": "Full breakdown of my 11 diplomas organized into Technical Core (Software, Cloud & AI) and Complementary Interdisciplinary Training, each with direct actions to view the PDF diploma or verify online.",
+      "certs.subtitle": "Full breakdown of my 12 diplomas organized into Technical Core (Software, Cloud & AI) and Complementary Interdisciplinary Training, each with direct actions to view the PDF diploma or verify online.",
       "certs.backToCv": "Back to 1-page Resume",
       "certs.filtersAria": "Filter certifications by area",
-      "certs.filterAll": "All (11)",
+      "certs.filterAll": "All (12)",
       "certs.filterCore": "Technical Core (6)",
       "certs.filterAi": "AI & RAG (3)",
       "certs.filterCloud": "AWS Cloud (1)",
       "certs.filterDev": "Dev & Web (2)",
-      "certs.filterComp": "Complementary (5)",
+      "certs.filterComp": "Complementary (6)",
 
       "certs.blockABadge": "Block A",
       "certs.blockATitle": "Technical Core: Software, Cloud & AI (6)",
       "certs.blockBBadge": "Block B",
-      "certs.blockBTitle": "Complementary & Interdisciplinary Training (5)",
+      "certs.blockBTitle": "Complementary & Interdisciplinary Training (6)",
 
       "certs.commitTag": "Exam passed · Public verification",
       "certs.platziTag": "Completed course · Public profile",
@@ -351,6 +373,7 @@ window.CV_DATA = {
       "certs.bigTag": "Hands-on workshops · Dev & Web",
       "certs.galileoTag": "MasterClass · Attendance record",
       "certs.bigLawTag": "Sector workshop · Attendance certificate",
+      "certs.bigSalesTag": "Live event · Attendance certificate",
       "certs.netzunTag": "Online session · Printed credential ID",
       "certs.centeiaTag": "Live event · Attendance certificate",
       "certs.platziMethodTag": "Study methodology · Not CEFR-equivalent",
@@ -393,9 +416,12 @@ window.CV_DATA = {
       "certs.c11Title": "Course of Strategies to Learn English Online",
       "certs.c11Meta": "Oct 25, 2022 · 7 hours · Code: 784aac3b-be03-4045-83c6-a7e2dcaf8be7",
       "certs.c11Desc": "Study habits and strategies for self-directed online English learning; listed transparently as learning methodology rather than a CEFR language proficiency level.",
+      "certs.c12Title": "\"Vender o Desaparecer\" Event — Isra Bravo & BIG school",
+      "certs.c12Meta": "Dec 15, 2026 · 2 hours · Attendance certificate",
+      "certs.c12Desc": "Hands-on session on sales, persuasion, and commercial communication led by Isra Bravo (with Romuald Fons, CEO of BIG group).",
 
       "certs.roadmapTitle": "Web Portfolio Roadmap:",
-      "certs.roadmapBody": "All 11 PDF diplomas are directly viewable here; the upcoming web portfolio will add an interactive visual thumbnail gallery, technical study notes (RAG, AWS, MCPs), and project-by-project evidence.",
+      "certs.roadmapBody": "All 12 PDF diplomas are directly viewable here; the upcoming web portfolio will add an interactive visual thumbnail gallery, technical study notes (RAG, AWS, MCPs), and project-by-project evidence.",
 
       "modal.title": "Gustavo Barillas — Profile Photo",
       "modal.closeAria": "Close enlarged photo",

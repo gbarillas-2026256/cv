@@ -1,0 +1,21 @@
+# Gustavo Barillas — CV y Portafolio
+
+> Desarrollador de Software Junior (Java, MySQL, Web) y Técnico de Soporte TI en Mixco, Guatemala. Estudiante de Perito en Informática en Fundación Kinal.
+
+## Perfil y enlaces principales
+
+- [CV Interactivo](https://cv.efrainbarillas19.workers.dev/): Currículum bilingüe (ES/EN) con enfoques Principal, Backend y Soporte TI, experiencia, proyectos y 12 certificaciones verificables.
+- [GitHub](https://github.com/gbarillas-2026256): Repositorios públicos (Cine Kinal e Inventario RRHH).
+- [LinkedIn](https://www.linkedin.com/in/gustavo-barillas-dev): Perfil profesional de Gustavo Barillas.
+
+## Proyectos web
+
+- [Solenne.gt](https://solenne-jewery-gt.pages.dev/): Sitio multi-página y catálogo de joyería en Guatemala con Supabase, panel de administración, seguridad CSP/HSTS y GEO.
+- [Galería Chaos](https://galeria-virtual-gb206256.efrainbarillas19.workers.dev/): Galería virtual interactiva en React con estética japonesa inspirada en Evangelion.
+
+## Datos clave
+
+- Nombre: Gustavo Barillas (usuario: efrainbarillas19)
+- Ubicación: Mixco, Guatemala (presencial, híbrido o remoto)
+- Experiencia destacada: 300 horas de práctica en RRHH del Congreso de la República de Guatemala (Java 21, JavaFX, MySQL 8.4) y 4 años en soporte técnico independiente de PC e impresoras.
+- Idiomas: Español nativo · Inglés A2 general / B1 lectura técnica.
