@@ -4,6 +4,7 @@
 
 ## Perfil y enlaces principales
 
+- [Portafolio Web](https://gustavo-barillas-portafolio.pages.dev/): Portafolio interactivo bilingüe (ES/EN) con casos de estudio, arquitectura, pruebas y 12 certificaciones verificables.
 - [CV Interactivo](https://cv.efrainbarillas19.workers.dev/): Currículum bilingüe (ES/EN) con enfoques Principal, Backend y Soporte TI, experiencia, proyectos y 12 certificaciones verificables.
 - [GitHub](https://github.com/gbarillas-2026256): Repositorios públicos (Cine Kinal e Inventario RRHH).
 - [LinkedIn](https://www.linkedin.com/in/gustavo-barillas-dev): Perfil profesional de Gustavo Barillas.

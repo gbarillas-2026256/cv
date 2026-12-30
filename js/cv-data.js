@@ -3,8 +3,8 @@
  * Cuando publiques tu portafolio web, cambia aquí `url` y `isLivePortfolio: true`.
  */
 window.PORTFOLIO_CONFIG = {
-  url: "https://github.com/gbarillas-2026256",
-  isLivePortfolio: false
+  url: "https://gustavo-barillas-portafolio.pages.dev/",
+  isLivePortfolio: true
 };
 
 /**
@@ -207,7 +207,7 @@ window.CV_DATA = {
       "certs.c12Desc": "Sesión práctica de ventas, persuasión y comunicación comercial dirigida por Isra Bravo (con Romuald Fons, CEO de BIG group).",
 
       "certs.roadmapTitle": "Nota para el Portafolio Web:",
-      "certs.roadmapBody": "Los 12 diplomas ya están enlazados en PDF aquí; en el próximo portafolio web contarán además con galería visual interactiva con miniaturas, apuntes técnicos de estudio (RAG, AWS, MCPs) y trazabilidad por proyecto.",
+      "certs.roadmapBody": "Los 12 diplomas están enlazados en PDF aquí; además puedes explorarlos en la pestaña Certificaciones del portafolio web interactivo junto con el detalle de cada proyecto y mi stack técnico.",
 
       "modal.title": "Gustavo Barillas — Fotografía de Perfil",
       "modal.closeAria": "Cerrar vista ampliada",
@@ -421,7 +421,7 @@ window.CV_DATA = {
       "certs.c12Desc": "Hands-on session on sales, persuasion, and commercial communication led by Isra Bravo (with Romuald Fons, CEO of BIG group).",
 
       "certs.roadmapTitle": "Web Portfolio Roadmap:",
-      "certs.roadmapBody": "All 12 PDF diplomas are directly viewable here; the upcoming web portfolio will add an interactive visual thumbnail gallery, technical study notes (RAG, AWS, MCPs), and project-by-project evidence.",
+      "certs.roadmapBody": "All 12 PDF diplomas are directly viewable here; you can also explore them in the interactive web portfolio's Certifications tab alongside project breakdowns and my technical stack.",
 
       "modal.title": "Gustavo Barillas — Profile Photo",
       "modal.closeAria": "Close enlarged photo",
