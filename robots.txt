@@ -23,4 +23,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://cv.efrainbarillas19.workers.dev/sitemap.xml
+Sitemap: https://cv-gustavo-barillas.pages.dev/sitemap.xml
